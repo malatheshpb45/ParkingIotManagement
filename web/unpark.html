@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unpark Vehicle - MetroSmart Parking</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+  <main class="container">
+    <div class="page-header no-print">
+      <div>
+        <h1>Unpark Vehicle &amp; Receipt</h1>
+        <p class="subtitle">Compute duration and fee, release the slot, and generate a printable receipt</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <section class="card no-print">
+        <h2>Checkout by Ticket ID or Vehicle Number</h2>
+        <div id="unparkAlert" class="alert"></div>
+        <form id="unparkForm">
+          <div class="form-group">
+            <label for="unparkQuery">Ticket ID or Vehicle Number</label>
+            <input type="text" id="unparkQuery" placeholder="e.g. TKT-1001 or MH12-AB-1234" required />
+          </div>
+          <button type="submit" class="btn btn-danger">Calculate Fee &amp; Unpark</button>
+        </form>
+      </section>
+
+      <section id="receiptResult" class="card hidden">
+        <h2>Payment Receipt</h2>
+        <div class="receipt-card">
+          <h3 style="margin-bottom:0.7rem;">MetroSmart Parking Receipt</h3>
+          <div id="receiptDetails"></div>
+          <div style="margin-top: 1rem;" class="no-print">
+            <button type="button" class="btn btn-primary" onclick="window.print()">Print Receipt</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card no-print">
+      <h2>Currently Parked Vehicles (Quick Checkout)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>Vehicle No</th>
+              <th>Type</th>
+              <th>Slot</th>
+              <th>Entry Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="activeParkedBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>initUnparkPage();</script>
+</body>
+</html>

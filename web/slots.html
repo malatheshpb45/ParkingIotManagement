@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slots &amp; Pricing - MetroSmart Parking</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Slots, Floors &amp; Pricing Management</h1>
+        <p class="subtitle">Manage slot states, add/remove floors &amp; slots, and configure hourly rates</p>
+      </div>
+    </div>
+
+    <div id="attendantNotice" class="alert show error hidden">
+      Logged in as Attendant: You can reserve or free slots. Adding/removing floors, slots, maintenance status, and pricing changes require Admin role.
+    </div>
+
+    <div id="slotsAlert" class="alert"></div>
+
+    <div class="two-col admin-only">
+      <section class="card">
+        <h2>Add Floor (Admin)</h2>
+        <form id="addFloorForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="newFloorNumber">Floor Number</label>
+              <input type="number" id="newFloorNumber" min="1" placeholder="e.g. 3" required />
+            </div>
+            <div class="form-group">
+              <label for="newFloorName">Floor Name</label>
+              <input type="text" id="newFloorName" placeholder="e.g. Floor 3 (Rooftop)" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Floor</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Add Slot (Admin)</h2>
+        <form id="addSlotForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="slotFloorSelect">Target Floor</label>
+              <select id="slotFloorSelect" required></select>
+            </div>
+            <div class="form-group">
+              <label for="newSlotType">Slot Type</label>
+              <select id="newSlotType" required>
+                <option value="COMPACT">Compact Slot</option>
+                <option value="BIKE">Bike Slot</option>
+                <option value="LARGE">Large Slot</option>
+                <option value="EV">EV Charging Slot</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Slot</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Slot Inventory &amp; Status Controls</h2>
+      <div id="slotsManagementContainer"></div>
+    </section>
+
+    <section class="card">
+      <h2>Pricing Configuration</h2>
+      <div id="pricingAlert" class="alert"></div>
+
+      <form id="strategyForm" class="admin-only" style="margin-bottom: 1rem; display:flex; gap:0.75rem; align-items:end; flex-wrap:wrap;">
+        <div class="form-group" style="margin-bottom:0; min-width:220px;">
+          <label for="strategySelect">Active Pricing Strategy</label>
+          <select id="strategySelect">
+            <option value="STANDARD">Standard Hourly</option>
+            <option value="PEAK">Peak Surge (1.25x)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-secondary">Apply Strategy</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vehicle Type</th>
+              <th>Hourly Rate ($)</th>
+              <th>Minimum Charge ($)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="pricingTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>initSlotsPage();</script>
+</body>
+</html>

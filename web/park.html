@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Park Vehicle - MetroSmart Parking</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+  <main class="container">
+    <div class="page-header no-print">
+      <div>
+        <h1>Park a Vehicle</h1>
+        <p class="subtitle">Auto-allocates the nearest suitable free slot and issues an entry ticket</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <section class="card no-print">
+        <h2>Vehicle Entry Form</h2>
+        <div id="parkAlert" class="alert"></div>
+        <form id="parkForm">
+          <div class="form-group">
+            <label for="vehicleNumber">Vehicle Number</label>
+            <input type="text" id="vehicleNumber" placeholder="e.g. MH12-XY-7890" required />
+          </div>
+          <div class="form-group">
+            <label for="vehicleType">Vehicle Type</label>
+            <select id="vehicleType" required>
+              <option value="CAR">Car</option>
+              <option value="BIKE">Bike</option>
+              <option value="ELECTRIC_CAR">Electric Vehicle (EV)</option>
+              <option value="TRUCK">Truck / Bus</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ownerName">Owner Name</label>
+            <input type="text" id="ownerName" placeholder="e.g. Ananya Roy" required />
+          </div>
+          <div class="form-group">
+            <label for="preferredFloor">Preferred Floor (Optional)</label>
+            <select id="preferredFloor">
+              <option value="">Nearest Available (Auto)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Allocate Slot &amp; Issue Ticket</button>
+        </form>
+      </section>
+
+      <section id="ticketResult" class="card hidden">
+        <h2>Issued Parking Ticket</h2>
+        <div class="receipt-card">
+          <h3 style="margin-bottom:0.7rem;">MetroSmart Parking Ticket</h3>
+          <div id="ticketDetails"></div>
+          <div style="margin-top: 1rem;" class="no-print">
+            <button type="button" class="btn btn-secondary" onclick="window.print()">Print Ticket</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>initParkPage();</script>
+</body>
+</html>

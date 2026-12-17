@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search &amp; History - MetroSmart Parking</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Vehicle Search &amp; Parking History</h1>
+        <p class="subtitle">Find active parked vehicles or filter completed parking tickets &amp; payments</p>
+      </div>
+    </div>
+
+    <div id="historyAlert" class="alert"></div>
+
+    <section class="card">
+      <h2>Search Active Parked Vehicles</h2>
+      <form id="searchForm" style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1rem;">
+        <input type="text" id="searchQuery" placeholder="Search by vehicle number, ticket ID, owner, or slot..." style="flex:1; min-width:240px;" />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>Vehicle No</th>
+              <th>Type</th>
+              <th>Owner</th>
+              <th>Slot</th>
+              <th>Entry Time</th>
+            </tr>
+          </thead>
+          <tbody id="parkedSearchBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Completed Tickets &amp; Payments History</h2>
+      <form id="historyFilterForm" style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:end; margin-bottom:1rem;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="filterDate">Exit Date</label>
+          <input type="date" id="filterDate" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="filterType">Vehicle Type</label>
+          <select id="filterType">
+            <option value="ALL">All Types</option>
+            <option value="BIKE">Bike</option>
+            <option value="CAR">Car</option>
+            <option value="ELECTRIC_CAR">Electric Vehicle (EV)</option>
+            <option value="TRUCK">Truck / Bus</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Apply Filters</button>
+        <button type="button" id="clearFiltersBtn" class="btn btn-secondary">Clear</button>
+      </form>
+
+      <p class="subtitle" style="margin-bottom:0.75rem;">
+        Matching Records: <strong id="historyCount">0</strong> |
+        Filtered Revenue: <strong id="historyRevenue">$0.00</strong>
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>Vehicle No</th>
+              <th>Type</th>
+              <th>Owner</th>
+              <th>Slot</th>
+              <th>Entry Time</th>
+              <th>Exit Time</th>
+              <th>Fee Paid</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>initHistoryPage();</script>
+</body>
+</html>

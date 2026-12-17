@@ -1,0 +1,21 @@
+# Compiled Java bytecode & build output
+*.class
+out/
+bin/
+target/
+
+# IDE & editor files
+.idea/
+.vscode/
+*.iml
+
+# Logs & OS metadata
+*.log
+.DS_Store
+Thumbs.db
+
+# Runtime persisted data, serialized files, and secrets
+data/
+*.ser
+.env
+.env.*

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - MetroSmart Parking</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav id="navbar" class="navbar"></nav>
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Parking Lot Dashboard</h1>
+        <p class="subtitle">Live occupancy, today's revenue, and visual floor map</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; align-items:center;">
+        <span id="strategyBadge" class="pill free">Pricing Mode</span>
+        <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+      </div>
+    </div>
+
+    <div id="dashAlert" class="alert"></div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Slots</div>
+        <div id="kpiTotal" class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">Occupied</div>
+        <div id="kpiOccupied" class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Available (Free)</div>
+        <div id="kpiFree" class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Today's Revenue</div>
+        <div id="kpiRevenue" class="kpi-value">$0.00</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Occupancy by Slot Type</h2>
+      <div id="typeBreakdown"></div>
+    </section>
+
+    <section class="card">
+      <h2>Visual Floor &amp; Slot Map</h2>
+      <div class="legend">
+        <span class="legend-item"><span class="dot free"></span> Free</span>
+        <span class="legend-item"><span class="dot occupied"></span> Occupied</span>
+        <span class="legend-item"><span class="dot reserved"></span> Reserved</span>
+        <span class="legend-item"><span class="dot maintenance"></span> Maintenance</span>
+      </div>
+      <div id="floorGridContainer"></div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>initDashboardPage();</script>
+</body>
+</html>
